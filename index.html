@@ -1,0 +1,273 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAFIA AUXILIO</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #020817;
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+    radial-gradient(circle at center, #003b70 0%, #020817 70%);
+    z-index: -1;
+}
+
+.panel {
+    width: 90%;
+    max-width: 390px;
+    padding: 28px;
+    border: 2px solid #00aaff;
+    border-radius: 18px;
+    background: rgba(0, 12, 30, 0.95);
+    box-shadow: 0 0 15px #008cff,
+                0 0 35px #005eff;
+    text-align: center;
+}
+
+h1 {
+    color: #00c8ff;
+    text-shadow: 0 0 12px #008cff;
+    margin-bottom: 25px;
+    letter-spacing: 3px;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #00aaff;
+    border-radius: 8px;
+    background: #001329;
+    color: white;
+    outline: none;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+button {
+    width: 100%;
+    padding: 13px;
+    margin: 8px 0;
+    border: 1px solid #00aaff;
+    border-radius: 8px;
+    background: #00345d;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.25s;
+    box-shadow: 0 0 8px #0077ff;
+}
+
+button:hover {
+    background: #0066aa;
+    box-shadow: 0 0 18px #00aaff;
+}
+
+button.active {
+    background: #00b83f;
+    border-color: #00ff66;
+    color: white;
+    box-shadow: 0 0 15px #00ff66;
+}
+
+#dashboard {
+    display: none;
+}
+
+#message {
+    color: #ff4444;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+#loading {
+    display: none;
+    margin-top: 18px;
+    color: #00eaff;
+    font-size: 13px;
+    text-align: left;
+    height: 130px;
+    overflow: hidden;
+}
+
+.footer {
+    color: #438cb8;
+    font-size: 11px;
+    margin-top: 20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div class="panel" id="login">
+
+    <h1>MAFIA AUXILIO</h1>
+
+    <p style="color:#66ccff;margin-bottom:20px">
+        PAINEL DE ACESSO
+    </p>
+
+    <input
+        type="password"
+        id="password"
+        placeholder="DIGITE SUA SENHA"
+    >
+
+    <button onclick="entrar()">
+        ENTRAR COM SENHA
+    </button>
+
+    <div id="message"></div>
+
+    <div class="footer">
+        MAFIA SYSTEM © 2026
+    </div>
+
+</div>
+
+<!-- PAINEL PRINCIPAL -->
+<div class="panel" id="dashboard">
+
+    <h1>AUXILIO V1</h1>
+
+    <p style="color:#00c8ff;margin-bottom:20px">
+        SANDRO MODZ
+    </p>
+
+    <button onclick="ativar(this)">
+        MAIS CAPA
+    </button>
+
+    <button onclick="ativar(this)">
+        MENOS PEITO
+    </button>
+
+    <button onclick="ativar(this)">
+        BONECO RAPIDO
+    </button>
+
+    <button onclick="ativar(this)">
+        CAPA NO PESCOÇO
+    </button>
+
+    <button onclick="ativar(this)">
+        VERSÃO XITADO
+    </button>
+
+    <button onclick="iniciarAtivacao()">
+        ATIVAR NO FF
+    </button>
+
+    <div id="loading"></div>
+
+    <div class="footer">
+        AUXILIO V1 | SISTEMA DE JOGO
+    </div>
+
+</div>
+
+<script>
+
+const SENHA = "mafia-auxilio-2026";
+let bloqueado = false;
+
+function entrar() {
+
+    if (bloqueado) return;
+
+    const senha = document.getElementById("password").value;
+    const mensagem = document.getElementById("message");
+
+    if (senha === SENHA) {
+
+        document.getElementById("login").style.display = "none";
+        document.getElementById("dashboard").style.display = "block";
+
+    } else {
+
+        bloqueado = true;
+
+        mensagem.innerHTML =
+        "SENHA INCORRETA! ACESSO BLOQUEADO.";
+
+        document.getElementById("password").disabled = true;
+
+        document.querySelector("#login button").disabled = true;
+
+    }
+}
+
+function ativar(botao) {
+
+    botao.classList.toggle("active");
+
+}
+
+function iniciarAtivacao() {
+
+    const loading = document.getElementById("loading");
+
+    loading.style.display = "block";
+    loading.innerHTML = "";
+
+    const mensagens = [
+        "Iniciando sistema...",
+        "Carregando elementos...",
+        "Verificando configurações...",
+        "Preparando interface...",
+        "Inicializando módulos...",
+        "Carregando recursos visuais...",
+        "Verificação concluída!",
+        "Sistema de teste ativado!"
+    ];
+
+    let i = 0;
+
+    const intervalo = setInterval(() => {
+
+        if (i >= mensagens.length) {
+            clearInterval(intervalo);
+            loading.innerHTML +=
+            "<br><span style='color:#00ff66'>[ OK ] PROCESSO FINALIZADO</span>";
+            return;
+        }
+
+        loading.innerHTML +=
+        "<br><span style='color:#00eaff'>[ + ] " +
+        mensagens[i] + "</span>";
+
+        loading.scrollTop = loading.scrollHeight;
+
+        i++;
+
+    }, 650);
+
+}
+
+</script>
+
+</body>
+</html>
